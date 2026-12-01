@@ -1,0 +1,244 @@
+{
+  "schema": "examples/predarena-schema.json",
+  "seed": 42,
+  "sha256": "61e6823cbca366f72eb755778e173bf251d64b64aeda453dca32573945dbf75f",
+  "tables": {
+    "traders": 200,
+    "markets": 50,
+    "trades": 1000,
+    "positions": 300
+  },
+  "checks": [
+    {
+      "name": "traders: row count",
+      "pass": true,
+      "detail": "200/200 rows"
+    },
+    {
+      "name": "traders.pubkey: unique",
+      "pass": true,
+      "detail": "200 non-null, 200 distinct"
+    },
+    {
+      "name": "traders.pubkey: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "traders.username: unique",
+      "pass": true,
+      "detail": "200 non-null, 200 distinct"
+    },
+    {
+      "name": "traders.username: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "traders.email: unique",
+      "pass": true,
+      "detail": "173 non-null, 173 distinct"
+    },
+    {
+      "name": "traders.joinedTs: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "markets: row count",
+      "pass": true,
+      "detail": "50/50 rows"
+    },
+    {
+      "name": "markets.pda: unique",
+      "pass": true,
+      "detail": "50 non-null, 50 distinct"
+    },
+    {
+      "name": "markets.pda: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "markets.name: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "markets.price: range [0.01, 0.99]",
+      "pass": true,
+      "detail": "all in range"
+    },
+    {
+      "name": "markets.price: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "markets.status: enum domain",
+      "pass": true,
+      "detail": "all in {live, expired, resolved}"
+    },
+    {
+      "name": "markets.status: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "markets.winner: enum domain",
+      "pass": true,
+      "detail": "all in {yes, no}"
+    },
+    {
+      "name": "markets.liquidityUsdc: range [10, 50000]",
+      "pass": true,
+      "detail": "all in range"
+    },
+    {
+      "name": "markets.shares: range [0, 100000]",
+      "pass": true,
+      "detail": "all in range"
+    },
+    {
+      "name": "markets.shares: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "markets.seedBps: range [0, 9900]",
+      "pass": true,
+      "detail": "all in range"
+    },
+    {
+      "name": "markets.seedBps: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "markets.startTs: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "trades: row count",
+      "pass": true,
+      "detail": "1000/1000 rows"
+    },
+    {
+      "name": "trades.signature: unique",
+      "pass": true,
+      "detail": "1000 non-null, 1000 distinct"
+    },
+    {
+      "name": "trades.signature: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "trades.marketPda: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "trades.marketPda: FK → markets",
+      "pass": true,
+      "detail": "0 orphans"
+    },
+    {
+      "name": "trades.trader: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "trades.trader: FK → traders",
+      "pass": true,
+      "detail": "0 orphans"
+    },
+    {
+      "name": "trades.side: enum domain",
+      "pass": true,
+      "detail": "all in {yes, no}"
+    },
+    {
+      "name": "trades.side: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "trades.price: range [0.01, 0.99]",
+      "pass": true,
+      "detail": "all in range"
+    },
+    {
+      "name": "trades.price: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "trades.usdc: range [0.5, 5000]",
+      "pass": true,
+      "detail": "all in range"
+    },
+    {
+      "name": "trades.usdc: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "trades.ts: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "positions: row count",
+      "pass": true,
+      "detail": "300/300 rows"
+    },
+    {
+      "name": "positions.marketPda: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "positions.marketPda: FK → markets",
+      "pass": true,
+      "detail": "0 orphans"
+    },
+    {
+      "name": "positions.trader: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "positions.trader: FK → traders",
+      "pass": true,
+      "detail": "0 orphans"
+    },
+    {
+      "name": "positions.yes: range [0, 10000]",
+      "pass": true,
+      "detail": "all in range"
+    },
+    {
+      "name": "positions.yes: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "positions.no: range [0, 10000]",
+      "pass": true,
+      "detail": "all in range"
+    },
+    {
+      "name": "positions.no: not null",
+      "pass": true,
+      "detail": "0 nulls"
+    },
+    {
+      "name": "positions: composite unique (marketPda+trader)",
+      "pass": true,
+      "detail": "300 rows, 300 distinct keys"
+    }
+  ],
+  "allPass": true
+}
